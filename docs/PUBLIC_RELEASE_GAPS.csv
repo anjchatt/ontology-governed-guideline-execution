@@ -1,0 +1,10 @@
+id,area,blocking,action,status
+G1,Document OCR,yes,Verify image-only pages or supply tested OCR fallback,OPEN
+G2,Synthea SQL adapter,yes,Map public synthea evidence into governed SQL patient tables and validate with isolated fresh database,OPEN
+G3,UCI selection,optional,Specify dataset and legitimate external benchmark purpose,NOT_IDENTIFIED
+G4,Six-arm public task builder,yes,Prepare public-only tasks with governed inputs and frozen hash,OPEN
+G5,Reference provenance,yes,Do not reuse system-derived reference as independent clinical gold,OPEN
+G6,Scoring lineage,yes,Reconcile scorer across A1 through A6 and validator handling of negation,OPEN
+G7,Clean DB migration,yes,Run SQL stage compatibility and migration in disposable SQL Server,UNTESTED
+G8,Licensed guideline content,yes,Confirm source terms before distributing guideline quotations and CPT descriptions,OPEN
+G9,Full E2E result regeneration,yes,Run public-only pipeline and compare generated metrics,NOT_RUN

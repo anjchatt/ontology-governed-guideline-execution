@@ -1,0 +1,61 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ev:   <https://example.org/evicore/> .
+@prefix evs:  <https://example.org/evicore/shapes/> .
+
+# Shapes for the Stage 16C-4 v1.2 full ontology export.
+# If you change BASE in the exporter (recommended: a persistent w3id.org IRI),
+# change the ev: prefix above to match.
+
+evs:CareRuleShape a sh:NodeShape ;
+    sh:targetClass ev:CareRule ;
+    sh:property [ sh:path ev:ruleKey ;          sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "Care rule must have exactly one rule key." ] ;
+    sh:property [ sh:path rdfs:label ;          sh:minCount 1 ;
+                  sh:message "Care rule must have a label (test name)." ] ;
+    sh:property [ sh:path ev:activityKey ;      sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "Care rule must have exactly one activity key." ] ;
+    sh:property [ sh:path ev:sectionId ;        sh:minCount 1 ;
+                  sh:message "Care rule must cite a guideline section." ] ;
+    sh:property [ sh:path ev:sourcePage ;       sh:minCount 1 ;
+                  sh:message "Care rule must cite a guideline page." ] ;
+    sh:property [ sh:path ev:guidelineVersion ; sh:minCount 1 ;
+                  sh:message "Care rule must carry the guideline version." ] ;
+    sh:property [ sh:path ev:policyCode ;       sh:minCount 1 ;
+                  sh:message "Care rule must carry a policy code." ] ;
+    sh:property [ sh:path ev:hasApplicability ; sh:minCount 1 ; sh:class ev:ApplicabilityClause ;
+                  sh:message "Care rule must have at least one applicability clause." ] ;
+    sh:property [ sh:path ev:satisfiedBy ;      sh:minCount 1 ; sh:maxCount 1 ; sh:class ev:SatisfyingEvidence ;
+                  sh:message "Care rule must have exactly one satisfying-evidence definition." ] ;
+    sh:property [ sh:path ev:appliesToConcept ; sh:minCount 1 ; sh:class ev:CanonicalClinicalConcept ;
+                  sh:message "Care rule must be linked to at least one canonical concept." ] .
+
+evs:ApplicabilityClauseShape a sh:NodeShape ;
+    sh:targetClass ev:ApplicabilityClause ;
+    sh:property [ sh:path ev:clauseType ;      sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ev:executionEffect ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ev:reviewStatus ;    sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "Every clause must carry a review status." ] ;
+    sh:property [ sh:path ev:clauseOrder ;     sh:minCount 1 ; sh:maxCount 1 ] .
+
+evs:SatisfyingEvidenceShape a sh:NodeShape ;
+    sh:targetClass ev:SatisfyingEvidence ;
+    sh:property [ sh:path ev:evidenceType ; sh:minCount 1 ] ;
+    sh:property [ sh:path ev:reviewStatus ; sh:minCount 1 ] .
+
+evs:CanonicalConceptShape a sh:NodeShape ;
+    sh:targetClass ev:CanonicalClinicalConcept ;
+    sh:property [ sh:path ev:canonicalCode ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rdfs:label ;       sh:minCount 1 ] ;
+    sh:property [ sh:path ev:canonicalFamily ; sh:minCount 1 ] .
+
+evs:SemanticConceptShape a sh:NodeShape ;
+    sh:targetClass ev:SemanticConcept ;
+    sh:property [ sh:path ev:semanticConceptCode ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+evs:ExternalConceptShape a sh:NodeShape ;
+    sh:targetClass ev:ExternalConcept ;
+    sh:property [ sh:path ev:codeSystem ;   sh:minCount 1 ] ;
+    sh:property [ sh:path ev:code ;         sh:minCount 1 ] ;
+    sh:property [ sh:path ev:reviewStatus ; sh:minCount 1 ;
+                  sh:message "Every external binding must say whether it is reviewed or a candidate." ] .

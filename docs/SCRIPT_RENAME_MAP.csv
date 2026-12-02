@@ -1,0 +1,30 @@
+scope,sequence,current_github_path,proposed_public_path,research_role,dependency_or_limit
+CORE,01,pipeline/step01_guideline_extract_and_sql_load.py,pipeline/stage_01_extract_guideline_rules.py,LLM-assisted extraction and SQL reference load,"Needs authorized guideline PDF, Azure/OpenAI, isolated SQL; writes to DB"
+CORE,02,pipeline/step02_build_reference_careplan.py,pipeline/stage_02_build_reference_careplan.py,Normalize care-plan rules and rule inheritance,Rebuilds tables; DB write
+CORE,03,pipeline/step03_create_graph_schema.py,pipeline/stage_03_create_knowledge_graph_schema.py,SQL native graph schema,May change/drop schema; isolated DB only
+CORE,04,pipeline/step04_reconcile_guideline_snapshot.py,pipeline/stage_04_reconcile_guideline_snapshot.py,Reconcile source guidelines and versioned snapshot,DB write
+CORE,05,pipeline/step05_build_canonical_concepts.py,pipeline/stage_05_build_canonical_concepts.py,Canonical concepts,DB write
+CORE,06,pipeline/step06_analyze_rule_overlap.py,pipeline/stage_06_analyze_rule_overlap.py,Identify overlapping source rules,DB write
+CORE,07,pipeline/step07_build_native_knowledge_graph.py,pipeline/stage_07_build_knowledge_graph.py,Native graph nodes/edges,DB write
+CORE,08,pipeline/step08_validate_knowledge_graph.py,pipeline/stage_08_validate_knowledge_graph.py,Graph checks,Requires graph SQL data
+CORE,09,pipeline/step09_assign_source_context_roles.py,pipeline/stage_09_classify_source_context.py,Semantic source-role policies,DB write
+CORE,10,pipeline/step10_define_condition_state_policy.py,pipeline/stage_10_define_condition_evidence_policy.py,Evidence-state policies,DB write
+CORE,11,pipeline/step19_build_rule_ontology.py,pipeline/stage_11_build_rule_ontology.py,Ontology and applicability clauses,Requires baseline_run_id and applicability_run_id from upstream governed execution; not standalone
+CORE,12,pipeline/step20_bind_satisfying_evidence.py,pipeline/stage_12_bind_satisfying_evidence.py,Satisfying-evidence and terminology bindings,Requires completed ontology run
+CORE,13,pipeline/step21_build_semantic_concept_layer.py,pipeline/stage_13_build_semantic_concepts.py,Reviewed semantic parent concepts,Requires earlier semantic context and ontology runs
+CORE,14,pipeline/step22_build_semantic_evidence_profiles.py,pipeline/stage_14_build_evidence_profiles.py,Evidence profile registry,Requires SQL patient evidence; not standalone
+CORE,15,pipeline/step31_export_rdf_ontology.py,pipeline/stage_15_export_rdf_knowledge_graph.py,RDF/OWL/GraphML export,"Requires ontology, extension, and semantic-run identifiers; not standalone"
+CORE,16,pipeline/step36_validate_ontology_quality.py,pipeline/stage_16_validate_ontology_quality.py,SHACL/competency checks,Requires compatible RDF/OWL export and shapes
+EVALUATION,01,tools/run_public_evaluation.py,evaluation/eval_01_run_controlled_evaluation.py,Orchestrates controlled synthetic evaluation,Offline runner only; needs inputs
+EVALUATION,02,pipeline/step11_prepare_synthea_patient_evidence.py,evaluation/eval_02_prepare_synthea_evidence.py,Prepare constructed Synthea-linked evidence,Uses approved scenario overlays
+EVALUATION,03,pipeline/step12_validate_synthea_patient_evidence.py,evaluation/eval_03_validate_synthea_inputs.py,Validate synthetic input contracts,Not clinical adjudication
+EVALUATION,04,pipeline/step38_validate_synthea_semantic_states.py,evaluation/eval_04_validate_evidence_states.py,Four-state test cases,Ten FGR cases
+EVALUATION,05,pipeline/step39_validate_synthea_rule_applicability.py,evaluation/eval_05_validate_fgr_applicability.py,Rule applicability agreement,One activated FGR rule
+EVALUATION,06,pipeline/step40_validate_synthea_completion.py,evaluation/eval_06_validate_procedure_completion.py,Completion checks,Five applicable cases
+EVALUATION,07,pipeline/step41_score_synthea_validation.py,evaluation/eval_07_score_controlled_cases.py,Controlled agreement metrics,Constructed references
+EVALUATION,08,pipeline/step35_test_verifier_fault_injection.py,evaluation/eval_08_test_explanation_verifier.py,Verifier mutation testing,56 unsafe and 14 benign applicable cases
+EVALUATION,09,pipeline/step42_run_synthea_multimorbidity_tests.py,evaluation/eval_09_test_state_ordering.py,Order sensitivity,No adjudicated clinical accuracy
+EVALUATION,10,optional_public_cdc/cdc_population_missingness.py,evaluation/eval_10_analyze_natality_missingness.py,Natality sensitivity calculation,"Requires separate, currently missing public raw-file preprocessing step"
+SUPPORT,-,pipeline/graphdb_common.py,pipeline/graphdb_common.py,Shared database helper,Keep original name unless all imports updated
+SUPPORT,-,validation/ontology_shapes.ttl,validation/ontology_shapes.ttl,SHACL constraint definitions,Verify path exists locally
+SUPPORT,-,tools/report_jamia_run.py,tools/report_jamia_run.py,Report runner outputs,Keep unchanged until all imports audited

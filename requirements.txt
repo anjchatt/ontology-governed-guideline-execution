@@ -1,0 +1,14 @@
+# Install only the dependencies used by the scripts you plan to run.
+# Some Azure services and ODBC drivers also require OS-level installation.
+azure-identity
+azure-keyvault-secrets
+azure-storage-blob
+openai
+pyodbc
+pandas
+pyarrow
+numpy
+pdfplumber
+rdflib
+pyshacl
+openpyxl
